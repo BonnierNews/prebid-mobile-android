@@ -232,4 +232,72 @@ public class BidResponseTest {
         assertTrue(subject.isVideo());
     }
 
+    @Test
+    public void testBidderPropertyPropagation() throws IOException {
+        // Given - Create response with bidder information
+        String responseString = ResourceUtils.convertResourceToString("BidResponseTest/bidder_and_deal_properties.json");
+
+        // When
+        AdUnitConfiguration adUnitConfiguration = new AdUnitConfiguration();
+        BidResponse bidResponse = new BidResponse(responseString, adUnitConfiguration);
+
+        // Then
+        assertNotNull(bidResponse.getSeatbids());
+        assertEquals(2, bidResponse.getSeatbids().size());
+
+        // Verify first seatbid (rubicon)
+        Seatbid rubiconSeatbid = bidResponse.getSeatbids().get(0);
+        assertEquals("rubicon", rubiconSeatbid.getSeat());
+        assertEquals(1, rubiconSeatbid.getBids().size());
+
+        Bid rubiconBid = rubiconSeatbid.getBids().get(0);
+        assertEquals("bid-1", rubiconBid.getId());
+        assertEquals("rubicon", rubiconBid.getBidder());
+        assertEquals("deal-123", rubiconBid.getDealId());
+
+        // Verify second seatbid (appnexus)
+        Seatbid appnexusSeatbid = bidResponse.getSeatbids().get(1);
+        assertEquals("appnexus", appnexusSeatbid.getSeat());
+        assertEquals(1, appnexusSeatbid.getBids().size());
+
+        Bid appnexusBid = appnexusSeatbid.getBids().get(0);
+        assertEquals("bid-2", appnexusBid.getId());
+        assertEquals("appnexus", appnexusBid.getBidder());
+        assertNull(appnexusBid.getDealId());
+    }
+
+    @Test
+    public void testBidderPropertyWithNullSeat() throws IOException {
+        // Given - Create response without seat information
+        String responseString = ResourceUtils.convertResourceToString("BidResponseTest/bidder_null_seat.json");
+
+        // When
+        AdUnitConfiguration adUnitConfiguration = new AdUnitConfiguration();
+        BidResponse bidResponse = new BidResponse(responseString, adUnitConfiguration);
+
+        // Then
+        assertNotNull(bidResponse.getSeatbids());
+        assertEquals(1, bidResponse.getSeatbids().size());
+
+        Bid bid = bidResponse.getSeatbids().get(0).getBids().get(0);
+        assertNotNull(bid);
+        assertNull(bid.getBidder());
+    }
+
+    @Test
+    public void testDealIdProperty() throws IOException {
+        // Given
+        String responseString = ResourceUtils.convertResourceToString("BidResponseTest/deal_id_property.json");
+
+        // When
+        AdUnitConfiguration adUnitConfiguration = new AdUnitConfiguration();
+        BidResponse bidResponse = new BidResponse(responseString, adUnitConfiguration);
+
+        // Then
+        Bid bid = bidResponse.getSeatbids().get(0).getBids().get(0);
+        assertNotNull(bid);
+        assertEquals("premium-deal-456", bid.getDealId());
+        assertEquals("test-bidder", bid.getBidder());
+    }
+
 }

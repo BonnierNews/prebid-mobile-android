@@ -1,0 +1,26 @@
+{
+  "id": "test-response-id",
+  "seatbid": [
+    {
+      "bid": [
+        {
+          "id": "bid-1",
+          "impid": "imp-1",
+          "price": 1.0,
+          "adm": "<html>ad</html>",
+          "w": 320,
+          "h": 50,
+          "ext": {
+            "prebid": {
+              "targeting": {
+                "hb_pb": "1.00",
+                "hb_bidder": "unknown"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "cur": "USD"
+}

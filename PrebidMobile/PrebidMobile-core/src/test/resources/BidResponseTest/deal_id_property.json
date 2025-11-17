@@ -1,0 +1,28 @@
+{
+  "id": "test-response-id",
+  "seatbid": [
+    {
+      "seat": "test-bidder",
+      "bid": [
+        {
+          "id": "bid-with-deal",
+          "impid": "imp-1",
+          "price": 3.0,
+          "adm": "<html>ad</html>",
+          "dealid": "premium-deal-456",
+          "w": 320,
+          "h": 50,
+          "ext": {
+            "prebid": {
+              "targeting": {
+                "hb_pb": "3.00",
+                "hb_bidder": "test-bidder"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "cur": "USD"
+}

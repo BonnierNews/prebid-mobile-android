@@ -121,6 +121,9 @@ public class Bid {
     // pertains to a private marketplace direct deal
     private String dealId;
 
+    // Bidder/seat that submitted this bid (extracted from seatbid.seat)
+    private String bidder;
+
     // Relative width of the creative when expressing size as a ratio.
     // Required for Flex Ads
     private int WRatio;
@@ -245,8 +248,57 @@ public class Bid {
         return language;
     }
 
+    /**
+     * Gets the deal ID if this bid is associated with a private marketplace deal.
+     * <p>
+     * This property contains the deal identifier from the ORTB bid response
+     * (extracted from {@code bid.dealid}). When present, it indicates the bid is part
+     * of a programmatic guaranteed or preferred deal.
+     * <p>
+     * <b>Use Cases:</b>
+     * <ul>
+     *   <li>Identify premium or guaranteed deals</li>
+     *   <li>Analytics and deal performance tracking</li>
+     * </ul>
+     * <p>
+     * <b>Example:</b>
+     * <pre>{@code
+     * if (bid.getDealId() != null) {
+     *     Log.d("DealId", "Deal ID: " + bid.getDealId());
+     * }
+     * }</pre>
+     *
+     * @return The deal identifier, or {@code null} if this is an open auction bid
+     */
     public String getDealId() {
         return dealId;
+    }
+
+    /**
+     * Gets the bidder/seat that submitted this bid.
+     * <p>
+     * This property contains the buyer seat identifier from the ORTB bid response
+     * (extracted from {@code seatbid.seat}). The seat ID typically represents the bidder
+     * or SSP that submitted the winning bid.
+     * <p>
+     * <b>Use Cases:</b>
+     * <ul>
+     *   <li>Analytics and reporting</li>
+     *   <li>Bidder-specific business logic</li>
+     * </ul>
+     * <p>
+     * <b>Example:</b>
+     * <pre>{@code
+     * if (bid.getBidder() != null) {
+     *     Log.d("Bidder", "Bid received from: " + bid.getBidder());
+     * }
+     * }</pre>
+     *
+     * @return The bidder seat identifier, or {@code null} if not available
+     */
+    @Nullable
+    public String getBidder() {
+        return bidder;
     }
 
     public int getWRatio() {
@@ -280,11 +332,16 @@ public class Bid {
     }
 
     public static Bid fromJSONObject(JSONObject jsonObject) {
+        return fromJSONObject(jsonObject, null);
+    }
+
+    public static Bid fromJSONObject(JSONObject jsonObject, @Nullable String bidder) {
         Bid bid = new Bid();
         if (jsonObject == null) {
             return bid;
         }
         bid.jsonString = jsonObject.toString();
+        bid.bidder = bidder;
         bid.id = jsonObject.optString("id", null);
         bid.impId = jsonObject.optString("impid", null);
         bid.price = jsonObject.optDouble("price", 0);
