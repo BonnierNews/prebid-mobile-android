@@ -1,0 +1,49 @@
+{
+  "id": "test-response-id",
+  "seatbid": [
+    {
+      "seat": "rubicon",
+      "bid": [
+        {
+          "id": "bid-1",
+          "impid": "imp-1",
+          "price": 1.5,
+          "adm": "<html>ad1</html>",
+          "dealid": "deal-123",
+          "w": 320,
+          "h": 50,
+          "ext": {
+            "prebid": {
+              "targeting": {
+                "hb_pb": "1.50",
+                "hb_bidder": "rubicon"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seat": "appnexus",
+      "bid": [
+        {
+          "id": "bid-2",
+          "impid": "imp-2",
+          "price": 2.0,
+          "adm": "<html>ad2</html>",
+          "w": 300,
+          "h": 250,
+          "ext": {
+            "prebid": {
+              "targeting": {
+                "hb_pb": "2.00",
+                "hb_bidder": "appnexus"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "cur": "USD"
+}

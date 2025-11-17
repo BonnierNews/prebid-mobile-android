@@ -67,16 +67,18 @@ public class Seatbid {
             return seatbid;
         }
 
+        seatbid.seat = jsonObject.optString("seat", null);
+        String bidder = (seatbid.seat != null && !seatbid.seat.isEmpty()) ? seatbid.seat : null;
+        
         if (jsonObject.has("bid")) {
             JSONArray jsonArray = jsonObject.optJSONArray("bid");
             for (int i = 0; i < jsonArray.length(); i++) {
-                Bid bid = Bid.fromJSONObject(jsonArray.optJSONObject(i));
+                Bid bid = Bid.fromJSONObject(jsonArray.optJSONObject(i), bidder);
                 if (bid != null) {
                     seatbid.bids.add(bid);
                 }
             }
         }
-        seatbid.seat = jsonObject.optString("seat");
         seatbid.group = jsonObject.optInt("group", -1);
         seatbid.ext = new Ext();
         if (jsonObject.has("ext")) {
